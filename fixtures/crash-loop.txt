@@ -1,0 +1,20 @@
+2026-05-15T03:12:01Z INFO  [kubelet] Pod order-service-7b4f9c6d8-xk2mp Started container order-service
+2026-05-15T03:12:03Z ERROR [order-service] FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory
+2026-05-15T03:12:03Z ERROR [order-service] 
+2026-05-15T03:12:03Z ERROR [order-service] <--- Last few GCs --->
+2026-05-15T03:12:03Z ERROR [order-service] [12:0x5c8e800]    28456 ms: Scavenge 485.2 (512.0) -> 484.8 (512.0) MB, 4.2 / 0.0 ms  (average mu = 0.321, current mu = 0.298) allocation failure
+2026-05-15T03:12:03Z ERROR [order-service] [12:0x5c8e800]    29102 ms: Mark-sweep 498.6 (512.0) -> 497.4 (512.0) MB, 12.4 / 0.0 ms  (average mu = 0.215, current mu = 0.128) allocation failure
+2026-05-15T03:12:04Z FATAL [kubelet] Pod order-service-7b4f9c6d8-xk2mp container order-service OOMKilled
+2026-05-15T03:12:05Z WARN  [kubelet] Back-off restarting failed container order-service
+2026-05-15T03:12:15Z INFO  [kubelet] Pod order-service-7b4f9c6d8-xk2mp Started container order-service
+2026-05-15T03:12:17Z ERROR [order-service] FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory
+2026-05-15T03:12:18Z FATAL [kubelet] Pod order-service-7b4f9c6d8-xk2mp container order-service OOMKilled
+2026-05-15T03:12:19Z WARN  [kubelet] Back-off restarting failed container order-service
+2026-05-15T03:12:39Z INFO  [kubelet] Pod order-service-7b4f9c6d8-xk2mp Started container order-service
+2026-05-15T03:12:41Z ERROR [order-service] FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory
+2026-05-15T03:12:42Z FATAL [kubelet] Pod order-service-7b4f9c6d8-xk2mp container order-service OOMKilled
+2026-05-15T03:13:00Z ERROR [gateway] upstream connect error or disconnect/reset before headers. reset reason: connection failure
+2026-05-15T03:13:00Z ERROR [gateway] 503 Service Unavailable for /api/orders
+2026-05-15T03:13:05Z WARN  [gateway] Circuit breaker opened for order-service upstream
+2026-05-15T03:13:30Z ERROR [gateway] 503 Service Unavailable for /api/orders
+2026-05-15T03:14:00Z WARN  [monitoring] Alert: order-service CrashLoopBackOff (restart count: 4)

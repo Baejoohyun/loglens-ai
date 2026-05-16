@@ -1,0 +1,169 @@
+{
+  "incidentId": "LL-20260516-0427",
+  "title": "Service performance degradation detected",
+  "severity": "medium",
+  "confidence": 78,
+  "summary": "Response times are elevated. Users may experience slow page loads or API timeouts.",
+  "timeline": [
+    {
+      "timestamp": "2026-05-12T14:30:00Z",
+      "event": "2026-05-12T14:30:00Z INFO  [deployer] Rolling out image app:v2.8.1 to production",
+      "level": "info"
+    },
+    {
+      "timestamp": "2026-05-12T14:30:05Z",
+      "event": "2026-05-12T14:30:05Z INFO  [kubelet] Pod api-6d8f9b7c4-abc12 Started container api",
+      "level": "info"
+    },
+    {
+      "timestamp": "2026-05-12T14:30:06Z",
+      "event": "2026-05-12T14:30:06Z INFO  [api] Server listening on :8080",
+      "level": "info"
+    },
+    {
+      "timestamp": "2026-05-12T14:30:07Z",
+      "event": "2026-05-12T14:30:07Z INFO  [api] Connected to database postgresql://db:5432/app",
+      "level": "info"
+    },
+    {
+      "timestamp": "2026-05-12T14:30:08Z",
+      "event": "2026-05-12T14:30:08Z INFO  [api] Connected to cache redis://cache:6379",
+      "level": "info"
+    },
+    {
+      "timestamp": "2026-05-12T14:30:10Z",
+      "event": "2026-05-12T14:30:10Z INFO  [kubelet] Pod api-6d8f9b7c4-abc12 Readiness probe passed",
+      "level": "info"
+    },
+    {
+      "timestamp": "2026-05-12T14:30:10Z",
+      "event": "2026-05-12T14:30:10Z INFO  [deployer] Pod api-6d8f9b7c4-abc12 is Ready",
+      "level": "info"
+    },
+    {
+      "timestamp": "2026-05-12T14:30:15Z",
+      "event": "2026-05-12T14:30:15Z INFO  [deployer] Rolling out image app:v2.8.1 to production: 2/4 pods updated",
+      "level": "info"
+    },
+    {
+      "timestamp": "2026-05-12T14:31:00Z",
+      "event": "2026-05-12T14:31:00Z ERROR [api] TypeError: Cannot read properties of undefined (reading 'map')",
+      "level": "error"
+    },
+    {
+      "timestamp": "2026-05-12T14:31:00Z",
+      "event": "2026-05-12T14:31:00Z ERROR [api]     at /app/src/handlers/checkout.js:42:18",
+      "level": "error"
+    },
+    {
+      "timestamp": "2026-05-12T14:31:00Z",
+      "event": "2026-05-12T14:31:00Z ERROR [api]     at async /app/src/middleware/auth.js:15:5",
+      "level": "error"
+    },
+    {
+      "timestamp": "2026-05-12T14:31:01Z",
+      "event": "2026-05-12T14:31:01Z ERROR [api] Unhandled rejection: TypeError: Cannot read properties of undefined",
+      "level": "error"
+    },
+    {
+      "timestamp": "2026-05-12T14:31:05Z",
+      "event": "2026-05-12T14:31:05Z WARN  [api] GET /api/health 503 - not ready",
+      "level": "warn"
+    },
+    {
+      "timestamp": "2026-05-12T14:31:06Z",
+      "event": "2026-05-12T14:31:06Z WARN  [kubelet] Readiness probe failed for api-6d8f9b7c4-abc12",
+      "level": "warn"
+    },
+    {
+      "timestamp": "2026-05-12T14:31:10Z",
+      "event": "2026-05-12T14:31:10Z INFO  [kubelet] Pod api-6d8f9b7c4-def34 Started container api",
+      "level": "info"
+    },
+    {
+      "timestamp": "2026-05-12T14:31:12Z",
+      "event": "2026-05-12T14:31:12Z ERROR [api] TypeError: Cannot read properties of undefined (reading 'map')",
+      "level": "error"
+    },
+    {
+      "timestamp": "2026-05-12T14:31:12Z",
+      "event": "2026-05-12T14:31:12Z ERROR [api]     at /app/src/handlers/checkout.js:42:18",
+      "level": "error"
+    },
+    {
+      "timestamp": "2026-05-12T14:31:15Z",
+      "event": "2026-05-12T14:31:15Z ERROR [monitoring] Alert: api error rate 100% on v2.8.1 pods",
+      "level": "error"
+    },
+    {
+      "timestamp": "2026-05-12T14:31:20Z",
+      "event": "2026-05-12T14:31:20Z INFO  [deployer] Rollback triggered: reverting to app:v2.8.0",
+      "level": "info"
+    },
+    {
+      "timestamp": "2026-05-12T14:31:25Z",
+      "event": "2026-05-12T14:31:25Z INFO  [kubelet] Terminating pods running app:v2.8.1",
+      "level": "info"
+    },
+    {
+      "timestamp": "2026-05-12T14:31:30Z",
+      "event": "2026-05-12T14:31:30Z INFO  [kubelet] Pod api-old-v280-xyz99 Started container api",
+      "level": "info"
+    },
+    {
+      "timestamp": "2026-05-12T14:31:35Z",
+      "event": "2026-05-12T14:31:35Z INFO  [api] Server listening on :8080 (v2.8.0)",
+      "level": "info"
+    },
+    {
+      "timestamp": "2026-05-12T14:31:36Z",
+      "event": "2026-05-12T14:31:36Z INFO  [api] GET /api/health 200",
+      "level": "info"
+    },
+    {
+      "timestamp": "2026-05-12T14:31:40Z",
+      "event": "2026-05-12T14:31:40Z INFO  [deployer] Rollback complete: all pods running v2.8.0",
+      "level": "info"
+    },
+    {
+      "timestamp": "2026-05-12T14:31:41Z",
+      "event": "2026-05-12T14:31:41Z INFO  [monitoring] api error rate returned to 0%",
+      "level": "info"
+    }
+  ],
+  "errorClassification": "performance",
+  "rootCauseHypothesis": "Database queries are slow due to missing indexes or lock contention. External API dependencies are responding slowly.",
+  "impactRadius": "All users experience degraded response times. P99 latency exceeds SLA thresholds.",
+  "affectedServices": [
+    "api",
+    "database",
+    "db",
+    "cache",
+    "redis",
+    "pod api",
+    "container api",
+    "pods",
+    "deployer",
+    "kubelet",
+    "monitoring"
+  ],
+  "suggestedInvestigation": [
+    "grep -r \"error|fatal|panic\" /var/log/ --include=\"*.log\" | tail -50",
+    "journalctl -u <service> --since \"1 hour ago\" --priority=err",
+    "kubectl logs <pod> --previous --tail=100",
+    "dmesg | grep -i \"oom\\|kill\\|error\" | tail -20"
+  ],
+  "mitigationSteps": [
+    "Identify slow queries in database logs",
+    "Check external dependency health",
+    "Scale up instances if CPU-bound",
+    "Enable query caching"
+  ],
+  "preventionRecommendations": [
+    "Add APM tracing for all endpoints",
+    "Set up latency alerts at P95/P99",
+    "Implement request timeout budgets",
+    "Add database query analysis to CI"
+  ],
+  "postmortemSummary": "Incident: Service performance degradation detected. Response times are elevated. Users may experience slow page loads or API timeouts. Root cause: Database queries are slow due to missing indexes or lock contention. External API dependencies are responding slowly. Impact: All users experience degraded response times. P99 latency exceeds SLA thresholds."
+}

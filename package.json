@@ -1,0 +1,20 @@
+{
+  "name": "loglens-ai",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "analyze": "node scripts/loglens.mjs fixtures/crash-loop.txt",
+    "analyze:ai": "LOGLENS_AI=1 node scripts/loglens.mjs fixtures/crash-loop.txt",
+    "test": "node scripts/validate-output.mjs"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "latest",
+    "vite": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "lucide-react": "latest"
+  },
+  "devDependencies": {}
+}

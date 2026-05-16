@@ -1,0 +1,18 @@
+2026-05-14T18:22:01Z INFO  [api] GET /api/products 200 12ms
+2026-05-14T18:22:02Z INFO  [api] GET /api/cart 200 18ms
+2026-05-14T18:22:05Z INFO  [api] POST /api/checkout 200 145ms
+2026-05-14T18:23:10Z WARN  [api] POST /api/checkout 504 12001ms GatewayTimeoutError
+2026-05-14T18:23:10Z ERROR [payment-service] Timeout connecting to Stripe API after 10000ms
+2026-05-14T18:23:10Z ERROR [payment-service] ECONNRESET from api.stripe.com:443
+2026-05-14T18:23:15Z WARN  [api] POST /api/checkout 504 12001ms GatewayTimeoutError
+2026-05-14T18:23:15Z ERROR [payment-service] Timeout connecting to Stripe API after 10000ms
+2026-05-14T18:23:20Z INFO  [api] POST /api/checkout 200 234ms
+2026-05-14T18:24:01Z WARN  [api] POST /api/checkout 504 12001ms GatewayTimeoutError
+2026-05-14T18:24:01Z ERROR [payment-service] Timeout connecting to Stripe API after 10000ms
+2026-05-14T18:24:02Z ERROR [payment-service] ECONNRESET from api.stripe.com:443
+2026-05-14T18:24:30Z INFO  [api] POST /api/checkout 200 189ms
+2026-05-14T18:25:00Z WARN  [monitoring] Alert: payment-service p99 latency 12001ms (threshold: 5000ms)
+2026-05-14T18:25:01Z WARN  [monitoring] Alert: checkout API error rate 35% (threshold: 5%)
+2026-05-14T18:26:00Z INFO  [payment-service] Stripe API health check OK 245ms
+2026-05-14T18:27:00Z INFO  [api] POST /api/checkout 200 156ms
+2026-05-14T18:27:01Z INFO  [monitoring] payment-service latency returned to normal

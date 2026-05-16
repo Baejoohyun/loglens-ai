@@ -1,0 +1,136 @@
+{
+  "incidentId": "LL-20260516-0427",
+  "title": "Disk pressure causes service degradation",
+  "severity": "high",
+  "confidence": 87,
+  "summary": "Disk space or inodes are exhausted, causing write failures, log loss, and potential service crashes.",
+  "timeline": [
+    {
+      "timestamp": "2026-05-13T09:00:01Z",
+      "event": "2026-05-13T09:00:01Z INFO  [nginx] 10.0.1.50 - - \"GET /api/users HTTP/1.1\" 200 1240 0.023",
+      "level": "info"
+    },
+    {
+      "timestamp": "2026-05-13T09:00:02Z",
+      "event": "2026-05-13T09:00:02Z INFO  [postgres] checkpoint complete: wrote 842 buffers 5.2% 12 WAL files",
+      "level": "info"
+    },
+    {
+      "timestamp": "2026-05-13T09:05:00Z",
+      "event": "2026-05-13T09:05:00Z WARN  [postgres] checkpoint starting: WAL size 12000 MB",
+      "level": "warn"
+    },
+    {
+      "timestamp": "2026-05-13T09:05:30Z",
+      "event": "2026-05-13T09:05:30Z ERROR [postgres] could not write to file \"pg_wal/xlogtemp.1234\": No space left on device",
+      "level": "error"
+    },
+    {
+      "timestamp": "2026-05-13T09:05:30Z",
+      "event": "2026-05-13T09:05:30Z FATAL [postgres] WAL writer process (PID 1234) was terminated by signal 6: Aborted",
+      "level": "fatal"
+    },
+    {
+      "timestamp": "2026-05-13T09:05:31Z",
+      "event": "2026-05-13T09:05:31Z FATAL [postgres] database system is shut down",
+      "level": "fatal"
+    },
+    {
+      "timestamp": "2026-05-13T09:05:32Z",
+      "event": "2026-05-13T09:05:32Z ERROR [api] Connection refused: postgresql://db:5432/app",
+      "level": "error"
+    },
+    {
+      "timestamp": "2026-05-13T09:05:32Z",
+      "event": "2026-05-13T09:05:32Z ERROR [api] 500 Internal Server Error for all endpoints",
+      "level": "error"
+    },
+    {
+      "timestamp": "2026-05-13T09:05:33Z",
+      "event": "2026-05-13T09:05:33Z ERROR [nginx] 502 Bad Gateway upstream: api returned 500",
+      "level": "error"
+    },
+    {
+      "timestamp": "2026-05-13T09:05:40Z",
+      "event": "2026-05-13T09:05:40Z INFO  [postgres] starting database system",
+      "level": "info"
+    },
+    {
+      "timestamp": "2026-05-13T09:05:45Z",
+      "event": "2026-05-13T09:05:45Z ERROR [postgres] could not write to file: No space left on device",
+      "level": "error"
+    },
+    {
+      "timestamp": "2026-05-13T09:05:45Z",
+      "event": "2026-05-13T09:05:45Z FATAL [postgres] aborting startup due to lack of disk space",
+      "level": "fatal"
+    },
+    {
+      "timestamp": "2026-05-13T09:06:00Z",
+      "event": "2026-05-13T09:06:00Z ERROR [monitoring] Alert: postgres DOWN, disk usage 98%",
+      "level": "error"
+    },
+    {
+      "timestamp": "2026-05-13T09:06:01Z",
+      "event": "2026-05-13T09:06:01Z ERROR [monitoring] Alert: all API endpoints returning 500",
+      "level": "error"
+    },
+    {
+      "timestamp": "2026-05-13T09:10:00Z",
+      "event": "2026-05-13T09:10:00Z INFO  [ops] Emergency cleanup: removed 45GB of old WAL files",
+      "level": "info"
+    },
+    {
+      "timestamp": "2026-05-13T09:10:30Z",
+      "event": "2026-05-13T09:10:30Z INFO  [postgres] starting database system",
+      "level": "info"
+    },
+    {
+      "timestamp": "2026-05-13T09:10:35Z",
+      "event": "2026-05-13T09:10:35Z INFO  [postgres] database system is ready to accept connections",
+      "level": "info"
+    },
+    {
+      "timestamp": "2026-05-13T09:10:36Z",
+      "event": "2026-05-13T09:10:36Z INFO  [api] PostgreSQL connection restored",
+      "level": "info"
+    },
+    {
+      "timestamp": "2026-05-13T09:10:40Z",
+      "event": "2026-05-13T09:10:40Z INFO  [nginx] upstream api recovered",
+      "level": "info"
+    }
+  ],
+  "errorClassification": "crash",
+  "rootCauseHypothesis": "Log rotation is misconfigured or a runaway process is writing large volumes. Temporary files are not cleaned up.",
+  "impactRadius": "Any service that writes logs, temp files, or database WAL entries may fail. Read-only operations may continue.",
+  "affectedServices": [
+    "api",
+    "database",
+    "db",
+    "gateway",
+    "nginx",
+    "postgres",
+    "monitoring",
+    "ops"
+  ],
+  "suggestedInvestigation": [
+    "grep -r \"error|fatal|panic\" /var/log/ --include=\"*.log\" | tail -50",
+    "journalctl -u <service> --since \"1 hour ago\" --priority=err",
+    "kubectl logs <pod> --previous --tail=100",
+    "dmesg | grep -i \"oom\\|kill\\|error\" | tail -20"
+  ],
+  "mitigationSteps": [
+    "Identify largest files with du -sh /var/log/*",
+    "Clear old logs and temp files",
+    "Expand disk or attach additional volume",
+    "Restart affected services after cleanup"
+  ],
+  "preventionRecommendations": [
+    "Configure logrotate with size limits",
+    "Add disk usage alerts at 70% and 90%",
+    "Use tmpfs for ephemeral files",
+    "Implement log shipping to external storage"
+  ],
+  "postmortemSummary": "Incident: Disk pressure causes service degradation. Disk space or inodes are exhausted, causing write failures, log loss, and potential service crashes. Root cause: Log rotation is misconfigured or a runaway process is writing large volumes. Temporary files are not cleaned up. Impact: Any service that writes logs, temp files, or database WAL entries may fail. Read-only operations may continue."
+}

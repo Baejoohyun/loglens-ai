@@ -1,0 +1,19 @@
+2026-05-13T09:00:01Z INFO  [nginx] 10.0.1.50 - - "GET /api/users HTTP/1.1" 200 1240 0.023
+2026-05-13T09:00:02Z INFO  [postgres] checkpoint complete: wrote 842 buffers 5.2% 12 WAL files
+2026-05-13T09:05:00Z WARN  [postgres] checkpoint starting: WAL size 12000 MB
+2026-05-13T09:05:30Z ERROR [postgres] could not write to file "pg_wal/xlogtemp.1234": No space left on device
+2026-05-13T09:05:30Z FATAL [postgres] WAL writer process (PID 1234) was terminated by signal 6: Aborted
+2026-05-13T09:05:31Z FATAL [postgres] database system is shut down
+2026-05-13T09:05:32Z ERROR [api] Connection refused: postgresql://db:5432/app
+2026-05-13T09:05:32Z ERROR [api] 500 Internal Server Error for all endpoints
+2026-05-13T09:05:33Z ERROR [nginx] 502 Bad Gateway upstream: api returned 500
+2026-05-13T09:05:40Z INFO  [postgres] starting database system
+2026-05-13T09:05:45Z ERROR [postgres] could not write to file: No space left on device
+2026-05-13T09:05:45Z FATAL [postgres] aborting startup due to lack of disk space
+2026-05-13T09:06:00Z ERROR [monitoring] Alert: postgres DOWN, disk usage 98%
+2026-05-13T09:06:01Z ERROR [monitoring] Alert: all API endpoints returning 500
+2026-05-13T09:10:00Z INFO  [ops] Emergency cleanup: removed 45GB of old WAL files
+2026-05-13T09:10:30Z INFO  [postgres] starting database system
+2026-05-13T09:10:35Z INFO  [postgres] database system is ready to accept connections
+2026-05-13T09:10:36Z INFO  [api] PostgreSQL connection restored
+2026-05-13T09:10:40Z INFO  [nginx] upstream api recovered

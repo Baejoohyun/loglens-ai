@@ -1,0 +1,146 @@
+{
+  "incidentId": "LL-20260516-0427",
+  "title": "Service crash loop due to memory exhaustion",
+  "severity": "critical",
+  "confidence": 91,
+  "summary": "A service is repeatedly crashing because it exceeds its memory limit, triggering OOM kills and Kubernetes restart loops.",
+  "timeline": [
+    {
+      "timestamp": "2026-05-15T03:12:01Z",
+      "event": "2026-05-15T03:12:01Z INFO  [kubelet] Pod order-service-7b4f9c6d8-xk2mp Started container order-service",
+      "level": "info"
+    },
+    {
+      "timestamp": "2026-05-15T03:12:03Z",
+      "event": "2026-05-15T03:12:03Z ERROR [order-service] FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory",
+      "level": "error"
+    },
+    {
+      "timestamp": "2026-05-15T03:12:03Z",
+      "event": "2026-05-15T03:12:03Z ERROR [order-service]",
+      "level": "error"
+    },
+    {
+      "timestamp": "2026-05-15T03:12:03Z",
+      "event": "2026-05-15T03:12:03Z ERROR [order-service] <--- Last few GCs --->",
+      "level": "error"
+    },
+    {
+      "timestamp": "2026-05-15T03:12:03Z",
+      "event": "2026-05-15T03:12:03Z ERROR [order-service] [12:0x5c8e800]    28456 ms: Scavenge 485.2 (512.0) -> 484.8 (512.0) MB, 4.2 / 0.0 ms  (average mu = 0.321, current mu = 0.298) allocation failure",
+      "level": "error"
+    },
+    {
+      "timestamp": "2026-05-15T03:12:03Z",
+      "event": "2026-05-15T03:12:03Z ERROR [order-service] [12:0x5c8e800]    29102 ms: Mark-sweep 498.6 (512.0) -> 497.4 (512.0) MB, 12.4 / 0.0 ms  (average mu = 0.215, current mu = 0.128) allocation failure",
+      "level": "error"
+    },
+    {
+      "timestamp": "2026-05-15T03:12:04Z",
+      "event": "2026-05-15T03:12:04Z FATAL [kubelet] Pod order-service-7b4f9c6d8-xk2mp container order-service OOMKilled",
+      "level": "fatal"
+    },
+    {
+      "timestamp": "2026-05-15T03:12:05Z",
+      "event": "2026-05-15T03:12:05Z WARN  [kubelet] Back-off restarting failed container order-service",
+      "level": "warn"
+    },
+    {
+      "timestamp": "2026-05-15T03:12:15Z",
+      "event": "2026-05-15T03:12:15Z INFO  [kubelet] Pod order-service-7b4f9c6d8-xk2mp Started container order-service",
+      "level": "info"
+    },
+    {
+      "timestamp": "2026-05-15T03:12:17Z",
+      "event": "2026-05-15T03:12:17Z ERROR [order-service] FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory",
+      "level": "error"
+    },
+    {
+      "timestamp": "2026-05-15T03:12:18Z",
+      "event": "2026-05-15T03:12:18Z FATAL [kubelet] Pod order-service-7b4f9c6d8-xk2mp container order-service OOMKilled",
+      "level": "fatal"
+    },
+    {
+      "timestamp": "2026-05-15T03:12:19Z",
+      "event": "2026-05-15T03:12:19Z WARN  [kubelet] Back-off restarting failed container order-service",
+      "level": "warn"
+    },
+    {
+      "timestamp": "2026-05-15T03:12:39Z",
+      "event": "2026-05-15T03:12:39Z INFO  [kubelet] Pod order-service-7b4f9c6d8-xk2mp Started container order-service",
+      "level": "info"
+    },
+    {
+      "timestamp": "2026-05-15T03:12:41Z",
+      "event": "2026-05-15T03:12:41Z ERROR [order-service] FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory",
+      "level": "error"
+    },
+    {
+      "timestamp": "2026-05-15T03:12:42Z",
+      "event": "2026-05-15T03:12:42Z FATAL [kubelet] Pod order-service-7b4f9c6d8-xk2mp container order-service OOMKilled",
+      "level": "fatal"
+    },
+    {
+      "timestamp": "2026-05-15T03:13:00Z",
+      "event": "2026-05-15T03:13:00Z ERROR [gateway] upstream connect error or disconnect/reset before headers. reset reason: connection failure",
+      "level": "error"
+    },
+    {
+      "timestamp": "2026-05-15T03:13:00Z",
+      "event": "2026-05-15T03:13:00Z ERROR [gateway] 503 Service Unavailable for /api/orders",
+      "level": "error"
+    },
+    {
+      "timestamp": "2026-05-15T03:13:05Z",
+      "event": "2026-05-15T03:13:05Z WARN  [gateway] Circuit breaker opened for order-service upstream",
+      "level": "warn"
+    },
+    {
+      "timestamp": "2026-05-15T03:13:30Z",
+      "event": "2026-05-15T03:13:30Z ERROR [gateway] 503 Service Unavailable for /api/orders",
+      "level": "error"
+    },
+    {
+      "timestamp": "2026-05-15T03:14:00Z",
+      "event": "2026-05-15T03:14:00Z WARN  [monitoring] Alert: order-service CrashLoopBackOff (restart count: 4)",
+      "level": "warn"
+    }
+  ],
+  "errorClassification": "crash",
+  "rootCauseHypothesis": "Memory leak or unbounded allocation causes the process to exceed container limits. The OOM killer terminates it, and the restart policy creates a loop.",
+  "impactRadius": "All requests to the affected service fail. Downstream services that depend on it may experience timeouts or fallback behavior.",
+  "affectedServices": [
+    "gateway",
+    "api",
+    "pod order",
+    "service-7b4f9c6d8",
+    "container order",
+    "service\n2026",
+    "service oomkilled",
+    "service unavailable",
+    "service upstream",
+    "service crashloopbackoff",
+    "kubelet",
+    "order-service",
+    "monitoring"
+  ],
+  "suggestedInvestigation": [
+    "grep -r \"error|fatal|panic\" /var/log/ --include=\"*.log\" | tail -50",
+    "journalctl -u <service> --since \"1 hour ago\" --priority=err",
+    "kubectl logs <pod> --previous --tail=100",
+    "dmesg | grep -i \"oom\\|kill\\|error\" | tail -20"
+  ],
+  "mitigationSteps": [
+    "Increase memory limit temporarily",
+    "Roll back to the last stable image",
+    "Disable background jobs that consume memory",
+    "Enable heap snapshots for post-mortem"
+  ],
+  "preventionRecommendations": [
+    "Add memory usage alerts at 80% threshold",
+    "Profile heap allocations in staging",
+    "Set resource requests equal to limits",
+    "Implement graceful shutdown handlers"
+  ],
+  "postmortemSummary": "Incident: Service crash loop due to memory exhaustion. A service is repeatedly crashing because it exceeds its memory limit, triggering OOM kills and Kubernetes restart loops. Root cause: Memory leak or unbounded allocation causes the process to exceed container limits. The OOM killer terminates it, and the restart policy creates a loop. Impact: All requests to the affected service fail. Downstream services that depend on it may experience timeouts or fallback behavior."
+}
