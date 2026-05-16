@@ -85,7 +85,6 @@ The project uses more tokens when analyzing multi-service cascading failures, co
 ## Proof
 
 ![Git Log](proof/git-log.png)
-![Terminal Test + Build](proof/terminal.png)
 
 ## Status
 
