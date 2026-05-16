@@ -4,6 +4,18 @@ LogLens AI is a log analysis and incident reconstruction tool that transforms ra
 
 The tool addresses a real ops problem: when an incident happens, engineers often have dozens of log lines from multiple services but no clear picture of what failed first, why it failed, and what to do next. LogLens AI organizes that noise into a structured report that can be attached to a postmortem or shared with the on-call team.
 
+## Dashboard Preview
+
+![LogLens AI Dashboard](proof/dashboard.png)
+
+## Quick Links (no install needed)
+
+- [Live Dashboard](docs/index.html) — open `docs/index.html` in any browser
+- [Sample Output: Crash Loop](examples/crash-loop.output.json)
+- [Sample Output: Latency Spike](examples/latency-spike.output.json)
+- [Sample Output: Disk Pressure](examples/disk-pressure.output.json)
+- [Sample Output: Bad Deploy](examples/bad-deploy.output.json)
+
 ## What it generates
 
 - incident timeline with timestamps and severity levels
@@ -59,16 +71,21 @@ If the AI request fails or environment variables are missing, the script falls b
 
 Generated sample outputs are stored in `examples/` so reviewers can inspect the expected JSON without running the project first.
 
-- `examples/crash-loop.output.json`
-- `examples/latency-spike.output.json`
-- `examples/disk-pressure.output.json`
-- `examples/bad-deploy.output.json`
+- `examples/crash-loop.output.json` — Kubernetes OOM crash loop with gateway circuit breaker
+- `examples/latency-spike.output.json` — Payment API intermittent timeouts
+- `examples/disk-pressure.output.json` — PostgreSQL WAL failure from disk exhaustion
+- `examples/bad-deploy.txt` — Broken deployment with automatic rollback
 
 ## Token usage
 
 LogLens AI is designed for agent-driven incident analysis that benefits from large token budgets. Real production incidents generate long, noisy log streams: multi-service traces, interleaved timestamps, stack traces, configuration dumps, health check failures, and deployment metadata. Keeping the full log context in one reasoning pass produces better root cause hypotheses and more accurate timelines than splitting logs into chunks.
 
 The project uses more tokens when analyzing multi-service cascading failures, correlating timestamps across distributed systems, comparing pre-incident and post-incident log patterns, and generating detailed postmortem summaries. MiMo-style long-context workflows are especially useful here because the model can hold the entire incident log, timeline reconstruction, service dependency map, and mitigation planning in a single reasoning loop without losing early signals.
+
+## Proof
+
+![Git Log](proof/git-log.png)
+![Terminal Test + Build](proof/terminal.png)
 
 ## Status
 
